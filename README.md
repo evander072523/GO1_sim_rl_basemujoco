@@ -7,7 +7,7 @@
 在 Ubuntu24 终端中运行。
 
 ```bash
-bash ~/.local/share/go1-locomotion-repro/project/setup-local.sh
+bash ~/learning_ws/GO1_sim_rl_basemujoco/setup-local.sh
 ```
 
 脚本把上游源码、Go1 模型和虚拟环境放在 WSL 的 `~/.local/share/go1-locomotion-repro` 下。第一次测试会编译仿真函数。打印的 48 维 `state`、123 维 `privileged_state` 和 12 维动作对应策略输入、训练时价值网络输入和关节控制输出。每个动作保持 20 ms，期间仿真以 4 ms 步长推进五次。
@@ -17,7 +17,7 @@ bash ~/.local/share/go1-locomotion-repro/project/setup-local.sh
 从云端复制整个 `checkpoints/` 目录，保留其中的 `config.json` 和数字命名的 checkpoint 子目录。进入 Ubuntu24 的 Bash 后，运行以下命令，将路径末尾换成实际子目录。
 
 ```bash
-cd ~/.local/share/go1-locomotion-repro/project
+cd ~/learning_ws/GO1_sim_rl_basemujoco
 JAX_PLATFORMS=cpu ~/.local/share/go1-locomotion-repro/mujoco_playground/.venv/bin/python \
   replay_local.py /path/to/checkpoints/000000204800 --seed 0 --steps 1000
 ```
