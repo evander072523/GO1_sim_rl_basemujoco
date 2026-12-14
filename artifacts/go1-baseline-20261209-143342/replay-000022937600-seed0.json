@@ -1,0 +1,8 @@
+{
+  "seed": 0,
+  "steps": 100,
+  "terminated": false,
+  "vx_rmse_mps": 0.9188694357872009,
+  "vy_rmse_mps": 0.5562917590141296,
+  "yaw_rate_rmse_radps": 0.168533056974411
+}
