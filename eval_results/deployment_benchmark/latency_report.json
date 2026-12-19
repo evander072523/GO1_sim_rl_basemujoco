@@ -1,0 +1,31 @@
+{
+  "checkpoint": "/home/evander/learning_ws/GO1_sim_rl_basemujoco/artifacts/go1-push-dr-20261216-062255/Go1JoystickFlatTerrain-20261216-062302-push_dr/checkpoints/000206438400",
+  "exported_npz": "/home/evander/learning_ws/GO1_sim_rl_basemujoco/eval_results/deployment_benchmark/go1_push_dr_actor.npz",
+  "exported_size_kb": 700.75,
+  "param_count": 192408,
+  "equivalence_max_abs_diff_100samples": 1.6689300537109375e-06,
+  "control_freq_target_hz": 50.0,
+  "control_budget_ms": 20.0,
+  "jax_jit_cpu_latency": {
+    "runs": 2000,
+    "mean_ms": 0.11174122450000823,
+    "std_ms": 0.02016126866044423,
+    "p50_ms": 0.10897849998059428,
+    "p95_ms": 0.13882405000629205,
+    "p99_ms": 0.17162918997939866,
+    "max_ms": 0.5113920000212602,
+    "throughput_hz": 8949.248627572775,
+    "meets_50hz_budget_20ms": true
+  },
+  "standalone_numpy_cpu_latency": {
+    "runs": 2000,
+    "mean_ms": 0.028011252500277806,
+    "std_ms": 0.006877671507732661,
+    "p50_ms": 0.02613499998460611,
+    "p95_ms": 0.04195599998411126,
+    "p99_ms": 0.0572864900004788,
+    "max_ms": 0.13312500004758476,
+    "throughput_hz": 35699.93880102585,
+    "meets_50hz_budget_20ms": true
+  }
+}

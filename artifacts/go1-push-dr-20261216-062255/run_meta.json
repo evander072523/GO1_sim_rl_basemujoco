@@ -1,0 +1,33 @@
+{
+  "experiment": "push-dr",
+  "run_name": "go1-push-dr-20261216-062255",
+  "timestamp": "20261216-062255",
+  "git_head": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+  "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "pert_overrides": {
+    "pert_config.enable": true,
+    "pert_config.velocity_kick": [
+      0.0,
+      5.0
+    ]
+  },
+  "domain_randomization": true,
+  "command": [
+    "/content/mujoco_playground/.venv/bin/train-jax-ppo",
+    "--env_name=Go1JoystickFlatTerrain",
+    "--impl=jax",
+    "--seed=0",
+    "--suffix=push_dr",
+    "--num_timesteps=200000000",
+    "--num_envs=8192",
+    "--batch_size=256",
+    "--episode_length=1000",
+    "--num_evals=10",
+    "--num_eval_envs=128",
+    "--playground_config_overrides={\"pert_config.enable\": true, \"pert_config.velocity_kick\": [0.0, 5.0]}",
+    "--num_videos=0",
+    "--use_tb",
+    "--logdir=/content/go1_ablation_runs/go1-push-dr-20261216-062255",
+    "--domain_randomization"
+  ]
+}

@@ -184,12 +184,9 @@ def summarize_episode(
     }
 
 
-def run_episode(env, policy, command_name, command, seed, steps):
+def run_episode(env, policy, command_name, command, seed, steps, reset_fn, step_fn):
     """运行一个固定 command 的单回合并返回逐步数据。"""
-    reset = jax.jit(env.reset)
-    step_fn = jax.jit(env.step)
-
-    state = reset(jax.random.PRNGKey(seed))
+    state = reset_fn(jax.random.PRNGKey(seed))
     state = set_fixed_command(env, state, command)
     rng = jax.random.PRNGKey(seed + 1)
 
@@ -413,13 +410,21 @@ def main():
     if not config_path.is_file():
         parser.error(f"找不到环境配置：{config_path}")
 
-    config = ConfigDict(json.loads(config_path.read_text(encoding="utf-8")))
+    raw_config = json.loads(config_path.read_text(encoding="utf-8"))
+    trained_perturbation_enabled = bool(
+        raw_config.get("pert_config", {}).get("enable", False)
+    )
+    config = ConfigDict(raw_config)
     env = registry.load(
         "Go1JoystickFlatTerrain",
         config=config,
-        config_overrides={"impl": "jax"},
+        config_overrides={"impl": "jax", "pert_config.enable": False},
     )
+    if bool(env._config.pert_config.enable):
+        raise RuntimeError("评测期未能关闭内置随机推扰 pert_config.enable")
     policy = jax.jit(load_policy(checkpoint))
+    reset_fn = jax.jit(env.reset)
+    step_fn = jax.jit(env.step)
 
     episodes = []
     all_trace_rows = []
@@ -434,6 +439,8 @@ def main():
                 command,
                 seed,
                 args.steps,
+                reset_fn,
+                step_fn,
             )
             summary = summarize_episode(
                 rows,
@@ -457,6 +464,8 @@ def main():
     result = {
         "checkpoint": str(checkpoint),
         "dt_s": scalar(env.dt),
+        "trained_perturbation_enabled": trained_perturbation_enabled,
+        "eval_perturbation_enabled": bool(env._config.pert_config.enable),
         "steps_per_episode": args.steps,
         "warmup_steps": args.warmup_steps,
         "velocity_tolerance": args.velocity_tolerance,
